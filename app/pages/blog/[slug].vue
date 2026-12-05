@@ -15,6 +15,8 @@ useHead({
 
 useSeoMeta({
   description: computed(() => page.value?.description),
+  ogTitle: computed(() => page.value?.title),
+  ogDescription: computed(() => page.value?.description),
   twitterTitle: computed(() => page.value?.title),
   twitterDescription: computed(() => page.value?.description),
   articlePublishedTime: computed(() => toDate(page.value?.date)),

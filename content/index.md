@@ -1,3 +1,7 @@
+---
+description: Raman Paulau is a software developer focused on web applications, user experience, and performance.
+---
+
 # Raman Paulau
 
 Hi! My name is Raman.

@@ -38,11 +38,27 @@ export default antfu({
   },
   vue: {
     overrides: {
-      "vue/html-self-closing": ["error", {
-        html: {
-          void: "any",
+      "vue/html-self-closing": [
+        "error",
+        {
+          html: {
+            void: "any",
+          },
         },
-      }],
+      ],
     },
   },
-}, twConfig);
+}, twConfig, {
+  files: ["pnpm-workspace.yaml"],
+  rules: {
+    "pnpm/yaml-enforce-settings": [
+      "error",
+      {
+        settings: {
+          shellEmulator: true,
+          trustPolicy: "no-downgrade",
+        },
+      },
+    ],
+  },
+});

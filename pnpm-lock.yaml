@@ -35,6 +35,9 @@ importers:
       '@tanstack/vue-query':
         specifier: ^5.108.5
         version: 5.108.5(vue@3.5.47(typescript@6.0.3))
+      '@valibot/to-json-schema':
+        specifier: ^1.8.1
+        version: 1.8.1(valibot@1.6.0(typescript@6.0.3))
       '@vueuse/core':
         specifier: ^15.1.0
         version: 15.1.0(vue@3.5.47(typescript@6.0.3))
@@ -62,6 +65,9 @@ importers:
       unstorage:
         specifier: ^1.17.6
         version: 1.17.6(@netlify/blobs@9.1.2)(db0@0.3.4(@libsql/client@0.14.0))(ioredis@5.10.1)
+      valibot:
+        specifier: ^1.6.0
+        version: 1.6.0(typescript@6.0.3)
       vue-tsc:
         specifier: ^3.4.0
         version: 3.4.0(typescript@6.0.3)

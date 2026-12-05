@@ -3,6 +3,11 @@ useHead({
   title: "Blog",
 });
 
+useSeoMeta({
+  ogTitle: "Blog - Raman Paulau",
+  ogDescription: "Articles by Raman Paulau on Vue.js, TypeScript, and web development.",
+});
+
 const route = useRoute();
 const { data: articles } = await useAsyncData(route.path, () => queryCollection("blog").order("date", "DESC").all());
 </script>

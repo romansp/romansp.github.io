@@ -5,6 +5,11 @@ const { data: page } = await useAsyncData(route.path, () => queryCollection("con
 useHead({
   title: computed(() => page.value?.title),
 });
+
+useSeoMeta({
+  ogTitle: computed(() => page.value?.title),
+  ogDescription: computed(() => page.value?.description),
+});
 </script>
 
 <template>

@@ -4,13 +4,17 @@ useHead({
     if (titleChunk === "Raman Paulau") {
       return titleChunk;
     }
-    return titleChunk ? `${titleChunk} - Raman Paulau` : "Raman Paulau";
+    return titleChunk
+      ? `${titleChunk} - Raman Paulau`
+      : "Raman Paulau";
   },
   htmlAttrs: {
     lang: "en",
     class: "dark dark:bg-gray-900",
   },
-  link: [{ rel: "icon", type: "image/png", href: "/favicon.png" }],
+  link: [
+    { rel: "icon", type: "image/png", href: "/favicon.png" },
+  ],
 });
 
 defineOgImage("SimpleBlog.takumi", {

@@ -12,7 +12,9 @@ export default defineNuxtConfig({
   css: ["~/style.css"],
 
   vite: {
-    plugins: [tailwindcss()],
+    plugins: [
+      tailwindcss(),
+    ],
   },
 
   typescript: {

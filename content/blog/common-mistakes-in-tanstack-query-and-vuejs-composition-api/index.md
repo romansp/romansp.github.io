@@ -122,7 +122,10 @@ import { toRef } from "vue";
 
 const todosQuery = useQuery({
   // you can also use 'computed(() => props.id)'
-  queryKey: ["todos", toRef(() => props.id)],
+  queryKey: [
+    "todos",
+    toRef(() => props.id)
+  ],
   queryFn: () => fetchTodo(props.id),
 });
 ```

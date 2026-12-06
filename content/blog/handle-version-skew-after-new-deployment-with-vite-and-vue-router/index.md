@@ -20,7 +20,10 @@ Vue Router supports lazy loading routes via dynamic imports out of the box:
 const router = createRouter({
   // ...
   routes: [
-    { path: "/users/:id", component: () => import("./views/UserDetails.vue") },
+    {
+      path: "/users/:id",
+      component: () => import("./views/UserDetails.vue")
+    },
   ],
 });
 ```

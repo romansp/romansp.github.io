@@ -1,6 +1,10 @@
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineNuxtConfig({
+  imports: {
+    autoImport: false,
+  },
+
   modules: [
     "@nuxtjs/sitemap",
     "@nuxtjs/robots",

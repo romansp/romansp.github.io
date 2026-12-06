@@ -80,5 +80,6 @@
       "(?:'|\"|`)([^']*)(?:'|\"|`)"
     ]
   ],
-  "eslint.runtime": "node"
+  "eslint.runtime": "node",
+  "js/ts.experimental.useTsgo": false
 }

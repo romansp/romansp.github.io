@@ -2,4 +2,9 @@
 @plugin "@tailwindcss/typography";
 
 @custom-variant dark (&:where(.dark, .dark *));
-@custom-variant no-hover (@media (hover: none));
+
+@custom-variant can-hover {
+  @media (hover: hover) {
+    @slot;
+  }
+}

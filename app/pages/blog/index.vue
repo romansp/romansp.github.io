@@ -1,11 +1,13 @@
 <script setup lang="ts">
+import { BLOG_DESCRIPTION, SITE_NAME } from "../../constants";
+
 useHead({
   title: "Blog",
 });
 
 useSeoMeta({
-  ogTitle: "Blog - Raman Paulau",
-  ogDescription: "Articles by Raman Paulau on Vue.js, TypeScript, and web development.",
+  ogTitle: `Blog - ${SITE_NAME}`,
+  ogDescription: BLOG_DESCRIPTION,
 });
 
 useSeoMeta({

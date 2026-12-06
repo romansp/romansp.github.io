@@ -1,14 +1,16 @@
 <script setup lang="ts">
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "./constants";
+
 const route = useRoute();
 
 useHead({
   titleTemplate: titleChunk => {
-    if (titleChunk === "Raman Paulau") {
+    if (titleChunk === SITE_NAME) {
       return titleChunk;
     }
     return titleChunk
-      ? `${titleChunk} - Raman Paulau`
-      : "Raman Paulau";
+      ? `${titleChunk} - ${SITE_NAME}`
+      : SITE_NAME;
   },
   htmlAttrs: {
     lang: "en",
@@ -16,21 +18,21 @@ useHead({
   },
   link: [
     { rel: "icon", type: "image/png", href: "/favicon.png" },
-    { rel: "canonical", href: computed(() => `https://paulau.dev${route.path}`) },
+    { rel: "canonical", href: computed(() => `${SITE_URL}${route.path}`) },
   ],
   meta: [
-    { name: "description", content: "Raman Paulau writes about Vue, TypeScript, and web development." },
+    { name: "description", content: SITE_DESCRIPTION },
   ],
 });
 
 useSeoMeta({
-  ogTitle: "Raman Paulau",
-  ogDescription: "Raman Paulau writes about Vue, TypeScript, and web development.",
+  ogTitle: SITE_NAME,
+  ogDescription: SITE_DESCRIPTION,
   twitterCard: "summary_large_image",
 });
 
 defineOgImage("SimpleBlog.takumi", {
-  title: "Raman Paulau",
+  title: SITE_NAME,
 });
 </script>
 

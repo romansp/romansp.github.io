@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from "vue";
+import { NuxtLink, NuxtPage } from "#components";
 import { defineOgImage, useHead, useRoute, useSeoMeta } from "#imports";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "./constants";
 

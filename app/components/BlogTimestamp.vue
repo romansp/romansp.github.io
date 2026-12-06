@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { NuxtTime } from "#components";
+
 defineProps<{
   date: string;
   updatedAt?: string;

@@ -5,6 +5,8 @@ export default defineNuxtConfig({
     autoImport: false,
   },
 
+  components: false,
+
   modules: [
     "@nuxtjs/sitemap",
     "@nuxtjs/robots",

@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import { computed } from "vue";
+import { ContentRenderer, NuxtLink } from "#components";
 import { queryCollection, useAsyncData, useHead, useRoute, useSeoMeta } from "#imports";
 
 const route = useRoute();

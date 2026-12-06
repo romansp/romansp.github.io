@@ -47,6 +47,11 @@ export default antfu({
     },
   },
 }, {
+  files: ["app/**/*.vue"],
+  rules: {
+    "vue/no-undef-components": "error",
+  },
+}, {
   files: ["pnpm-workspace.yaml"],
   rules: {
     "pnpm/yaml-enforce-settings": [

@@ -24,6 +24,9 @@ const { data: articles } = await useAsyncData(route.path, () => queryCollection(
 
 <template>
   <main>
+    <h1 class="mb-6 text-3xl">
+      Blog
+    </h1>
     <ul class="space-y-4">
       <li
         v-for="article in articles"

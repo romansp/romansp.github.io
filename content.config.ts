@@ -1,3 +1,4 @@
+/* eslint-disable ts/no-unsafe-assignment, ts/no-unsafe-call, ts/no-unsafe-member-access */
 import { defineCollection, defineContentConfig } from "@nuxt/content";
 import { defineSitemapSchema } from "@nuxtjs/sitemap/content/valibot";
 import { defineOgImageSchema } from "nuxt-og-image/content/valibot";

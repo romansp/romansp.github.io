@@ -14,7 +14,7 @@ defineProps<{
       day="numeric"
     />
     <template v-if="updatedAt">
-      (updated: <NuxtTime
+      (updated <NuxtTime
         :datetime="updatedAt"
         year="numeric"
         month="long"

@@ -18,12 +18,7 @@ const { data: articles } = await useAsyncData(route.path, () => queryCollection(
           <h2 class="text-xl underline">
             {{ article.title }}
           </h2>
-          <NuxtTime
-            class="text-xs opacity-70"
-            :datetime="article.date" year="numeric"
-            month="long"
-            day="numeric"
-          />
+          <BlogTimestamp :date="article.date" />
         </NuxtLink>
       </li>
     </ul>

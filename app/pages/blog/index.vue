@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { BlogTimestamp, NuxtLink } from "#components";
+import { NuxtLink } from "#components";
 import { queryCollection, useAsyncData, useHead, useRoute, useSeoMeta } from "#imports";
+import BlogTimestamp from "../../components/BlogTimestamp.vue";
 import { BLOG_DESCRIPTION, SITE_NAME } from "../../constants";
 
 useHead({

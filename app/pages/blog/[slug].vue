@@ -43,7 +43,9 @@ if (page.value) {
       <h1 class="mb-0">
         {{ page.title }}
       </h1>
-      <BlogTimestamp :date="page.date" :updated-at="page.updatedAt" />
+      <div>
+        <BlogTimestamp :date="page.date" :updated-at="page.updatedAt" />
+      </div>
       <ContentRenderer v-if="page" :value="page" />
       <a :href="`https://github.com/romansp/romansp.github.io/blob/main/content${page.path}/index.md`">Suggest edit to this page</a>
     </article>

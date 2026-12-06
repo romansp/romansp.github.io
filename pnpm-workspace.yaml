@@ -8,6 +8,12 @@ trustPolicyExclude:
 
 shellEmulator: true
 
+# The content schemas use Valibot, so the SEO modules' optional Zod peers are unused.
+overrides:
+  "@nuxtjs/robots>zod": "-"
+  "@nuxtjs/sitemap>zod": "-"
+  nuxt-og-image>zod: "-"
+
 onlyBuiltDependencies:
   - "@parcel/watcher"
   - "@tailwindcss/oxide"

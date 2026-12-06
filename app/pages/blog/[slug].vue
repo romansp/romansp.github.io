@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ContentRenderer, NuxtLink, NuxtTime } from "#components";
+import { BlogTimestamp, ContentRenderer, NuxtLink } from "#components";
 import { defineOgImage, queryCollection, useAsyncData, useHead, useRoute, useSeoMeta } from "#imports";
 import { computed } from "vue";
 

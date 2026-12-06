@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { NuxtLink, NuxtTime } from "#components";
+import { BlogTimestamp, NuxtLink } from "#components";
 import { queryCollection, useAsyncData, useHead, useRoute, useSeoMeta } from "#imports";
 import { BLOG_DESCRIPTION, SITE_NAME } from "../../constants";
 

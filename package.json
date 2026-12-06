@@ -23,7 +23,7 @@
     "@tailwindcss/vite": "^4.3.5",
     "@takumi-rs/core": "^2.22.1",
     "@tanstack/vue-query": "^5.108.5",
-    "@valibot/to-json-schema": "^1.8.0",
+    "@valibot/to-json-schema": "^1.8.1",
     "@vueuse/core": "^15.1.0",
     "eslint": "^10.16.0",
     "eslint-plugin-better-tailwindcss": "^4.11.0",

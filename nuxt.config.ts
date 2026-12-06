@@ -37,6 +37,14 @@ export default defineNuxtConfig({
 
   ogImage: {
     zeroRuntime: true,
+    compatibility: {
+      runtime: {
+        browser: false,
+        resvg: "node",
+        satori: "node",
+        takumi: "node",
+      },
+    },
   },
 
   content: {

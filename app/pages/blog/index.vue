@@ -10,11 +10,6 @@ useSeoMeta({
   ogDescription: BLOG_DESCRIPTION,
 });
 
-useSeoMeta({
-  ogTitle: "Blog - Raman Paulau",
-  ogDescription: "Articles by Raman Paulau on Vue.js, TypeScript, and web development.",
-});
-
 const route = useRoute();
 const { data: articles } = await useAsyncData(route.path, () => queryCollection("blog")
   .select("id", "path", "title", "date")

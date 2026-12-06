@@ -31,6 +31,10 @@ export default defineNuxtConfig({
     trailingSlash: true,
   },
 
+  sitemap: {
+    zeroRuntime: true,
+  },
+
   ogImage: {
     zeroRuntime: true,
   },

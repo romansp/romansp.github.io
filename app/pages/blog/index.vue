@@ -9,7 +9,10 @@ useSeoMeta({
 });
 
 const route = useRoute();
-const { data: articles } = await useAsyncData(route.path, () => queryCollection("blog").order("date", "DESC").all());
+const { data: articles } = await useAsyncData(route.path, () => queryCollection("blog")
+  .select("id", "path", "title", "date")
+  .order("date", "DESC")
+  .all());
 </script>
 
 <template>

@@ -38,22 +38,22 @@ if (page.value) {
       <h1 class="mb-0">
         {{ page.title }}
       </h1>
-      <p class="text-xs opacity-70">
+      <div class="text-xs opacity-70">
         <NuxtTime
           :datetime="page.date"
           year="numeric"
           month="long"
           day="numeric"
         />
-      </p>
-      <p v-if="page.updatedAt" class="text-xs opacity-70">
+      </div>
+      <div v-if="page.updatedAt" class="text-xs opacity-70">
         (updated: <NuxtTime
           :datetime="page.updatedAt"
           year="numeric"
           month="long"
           day="numeric"
         />)
-      </p>
+      </div>
       <ContentRenderer v-if="page" :value="page" />
       <a :href="`https://github.com/romansp/romansp.github.io/blob/main/content${page.path}/index.md`">Suggest edit to this page</a>
     </article>

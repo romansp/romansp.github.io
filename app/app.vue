@@ -20,7 +20,7 @@ useHead({
     { rel: "icon", type: "image/png", href: "/favicon.png" },
     {
       rel: "canonical",
-      href: computed(() => `${SITE_URL}${route.path}`),
+      href: computed(() => `${SITE_URL}${route.path.endsWith("/") ? route.path : `${route.path}/`}`),
     },
   ],
   meta: [

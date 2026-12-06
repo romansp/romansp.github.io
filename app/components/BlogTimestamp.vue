@@ -6,20 +6,19 @@ defineProps<{
 </script>
 
 <template>
-  <span class="text-xs opacity-70">
-    <NuxtTime
-      :datetime="date"
+  <NuxtTime
+    class="text-xs opacity-70"
+    :datetime="date"
+    year="numeric"
+    month="long"
+    day="numeric"
+  />
+  <span v-if="updatedAt" class="text-xs opacity-70">
+    (updated <NuxtTime
+      :datetime="updatedAt"
       year="numeric"
       month="long"
       day="numeric"
-    />
-    <template v-if="updatedAt">
-      (updated <NuxtTime
-        :datetime="updatedAt"
-        year="numeric"
-        month="long"
-        day="numeric"
-      />)
-    </template>
+    />)
   </span>
 </template>

@@ -38,14 +38,13 @@ if (page.value) {
       <h1 class="mb-0">
         {{ page.title }}
       </h1>
-      <div class="text-xs opacity-70">
-        <NuxtTime
-          :datetime="page.date"
-          year="numeric"
-          month="long"
-          day="numeric"
-        />
-      </div>
+      <NuxtTime
+        class="text-xs opacity-70"
+        :datetime="page.date"
+        year="numeric"
+        month="long"
+        day="numeric"
+      />
       <div v-if="page.updatedAt" class="text-xs opacity-70">
         (updated: <NuxtTime
           :datetime="page.updatedAt"

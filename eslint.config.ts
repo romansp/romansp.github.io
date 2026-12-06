@@ -1,21 +1,8 @@
 import antfu from "@antfu/eslint-config";
 import tailwindcss from "eslint-plugin-better-tailwindcss";
 
-const twConfig = {
-  extends: [
-    tailwindcss.configs["recommended-warn"],
-  ],
-  rules: {
-    "better-tailwindcss/enforce-consistent-line-wrapping": "off",
-  },
-  settings: {
-    "better-tailwindcss": {
-      entryPoint: "app/style.css",
-    },
-  },
-};
-
 export default antfu({
+  ignores: ["eslint.config.ts"],
   stylistic: {
     semi: true,
     quotes: "double",
@@ -47,7 +34,19 @@ export default antfu({
       ],
     },
   },
-}, twConfig, {
+}, {
+  extends: [
+    tailwindcss.configs["recommended-warn"],
+  ],
+  rules: {
+    "better-tailwindcss/enforce-consistent-line-wrapping": "off",
+  },
+  settings: {
+    "better-tailwindcss": {
+      entryPoint: "app/style.css",
+    },
+  },
+}, {
   files: ["pnpm-workspace.yaml"],
   rules: {
     "pnpm/yaml-enforce-settings": [

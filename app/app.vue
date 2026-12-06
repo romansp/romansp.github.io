@@ -18,7 +18,10 @@ useHead({
   },
   link: [
     { rel: "icon", type: "image/png", href: "/favicon.png" },
-    { rel: "canonical", href: computed(() => `${SITE_URL}${route.path}`) },
+    {
+      rel: "canonical",
+      href: computed(() => `${SITE_URL}${route.path}`),
+    },
   ],
   meta: [
     { name: "description", content: SITE_DESCRIPTION },

@@ -7,6 +7,7 @@ export default defineNuxtConfig({
     "@nuxt/content",
     "@nuxtjs/mdc",
     "nuxt-og-image",
+    "nuxt-seo-utils",
   ],
 
   css: ["~/style.css"],

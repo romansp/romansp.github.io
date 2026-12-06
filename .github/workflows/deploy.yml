@@ -19,6 +19,7 @@ jobs:
           node-version: "lts/*"
       # Pick your own package manager and build script
       - run: pnpm install
+      - run: pnpm exec eslint --max-warnings 0 .
       - run: pnpm nuxt build --preset github_pages
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5

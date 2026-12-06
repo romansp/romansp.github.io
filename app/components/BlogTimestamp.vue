@@ -13,12 +13,13 @@ defineProps<{
     month="long"
     day="numeric"
   />
-  <span v-if="updatedAt" class="text-xs opacity-70">
+  <template v-if="updatedAt">
     (updated <NuxtTime
+      class="text-xs opacity-70"
       :datetime="updatedAt"
       year="numeric"
       month="long"
       day="numeric"
     />)
-  </span>
+  </template>
 </template>

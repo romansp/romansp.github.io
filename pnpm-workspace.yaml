@@ -9,6 +9,8 @@ shellEmulator: true
 
 # The content schemas use Valibot, so the SEO modules' optional Zod peers are unused.
 overrides:
+  # Keep Nitro on the latest release currently old enough for pnpm's age policy.
+  croner: 11.0.1
   "@nuxtjs/robots>zod": "-"
   "@nuxtjs/sitemap>zod": "-"
   nuxt-og-image>zod: "-"

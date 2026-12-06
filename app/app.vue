@@ -66,7 +66,7 @@ defineOgImage("SimpleBlog.takumi", {
               <a class="underline" href="https://bsky.app/profile/paulau.dev">Bluesky</a>
             </li>
             <li>
-              <a class="underline" href="https://twitter.com/rpvlv">Twitter</a>
+              <a class="underline" href="https://x.com/raman_paulau">X</a>
             </li>
           </ul>
         </div>

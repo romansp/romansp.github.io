@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { computed } from "vue";
+import { ContentRenderer, NuxtLink, NuxtTime } from "#components";
 import { defineOgImage, queryCollection, useAsyncData, useHead, useRoute, useSeoMeta } from "#imports";
+import { computed } from "vue";
 
 const route = useRoute();
 const { data: page } = await useAsyncData(route.path, () => queryCollection("blog").path(route.path).first());

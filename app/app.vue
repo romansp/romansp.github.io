@@ -1,4 +1,6 @@
 <script setup lang="ts">
+const route = useRoute();
+
 useHead({
   titleTemplate: titleChunk => {
     if (titleChunk === "Raman Paulau") {
@@ -14,7 +16,17 @@ useHead({
   },
   link: [
     { rel: "icon", type: "image/png", href: "/favicon.png" },
+    { rel: "canonical", href: computed(() => `https://paulau.dev${route.path}`) },
   ],
+  meta: [
+    { name: "description", content: "Raman Paulau writes about Vue, TypeScript, and web development." },
+  ],
+});
+
+useSeoMeta({
+  ogTitle: "Raman Paulau",
+  ogDescription: "Raman Paulau writes about Vue, TypeScript, and web development.",
+  twitterCard: "summary_large_image",
 });
 
 defineOgImage("SimpleBlog.takumi", {

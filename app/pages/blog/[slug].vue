@@ -45,14 +45,14 @@ if (page.value) {
         month="long"
         day="numeric"
       />
-      <div v-if="page.updatedAt" class="text-xs opacity-70">
+      <span v-if="page.updatedAt" class="text-xs opacity-70">
         (updated: <NuxtTime
           :datetime="page.updatedAt"
           year="numeric"
           month="long"
           day="numeric"
         />)
-      </div>
+      </span>
       <ContentRenderer v-if="page" :value="page" />
       <a :href="`https://github.com/romansp/romansp.github.io/blob/main/content${page.path}/index.md`">Suggest edit to this page</a>
     </article>

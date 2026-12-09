@@ -5,7 +5,10 @@ export default defineNuxtConfig({
     autoImport: false,
   },
 
-  components: false,
+  components: {
+    global: true,
+    dirs: ["~/components"],
+  },
 
   modules: [
     "@nuxtjs/sitemap",
@@ -15,6 +18,14 @@ export default defineNuxtConfig({
     "nuxt-og-image",
     "nuxt-seo-utils",
   ],
+
+  mdc: {
+    components: {
+      map: {
+        pre: "CodeBlock",
+      },
+    },
+  },
 
   css: ["~/style.css"],
 

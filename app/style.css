@@ -8,3 +8,12 @@
     @slot;
   }
 }
+
+.code-block-line-highlighted {
+  background-color: color-mix(in srgb, var(--color-amber-300) 24%, transparent);
+  box-shadow: inset 0.25rem 0 var(--color-amber-400);
+  display: inline-block;
+  margin-inline: -1rem;
+  padding-inline: 0.75rem;
+  width: calc(100% + 2rem);
+}

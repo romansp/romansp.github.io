@@ -51,7 +51,7 @@ const selectedTodo = ref();
 ::
 
 ::CodeBlock{language="vue" filename="TodosDetails.vue"}
-```vue
+```vue {11}
 // TodosDetails.vue
 <script setup lang='ts'>
 import { useQuery } from "@tanstack/vue-query";
@@ -128,7 +128,7 @@ How can we make `useQuery` to detect changes to `queryKey`? Well, the good news 
 Let's do exactly that. Let's wrap `props.id` into Vue's or `toRef` to retain reactivity.
 
 ::CodeBlock{language="ts" filename="to-ref.ts"}
-```ts
+```ts {7}
 import { toRef } from "vue";
 
 const todosQuery = useQuery({
@@ -151,7 +151,7 @@ Just like that we got rid of manual `watch` and let `useQuery` to handle prop ch
 Another very common mistake occurs around wrapping `useQuery` in a custom composable. Maybe to have a named composable or just reuse in another component. It usually goes like this:
 
 ::CodeBlock{language="ts" filename="useTodo.ts"}
-```ts
+```ts {17}
 // useTodo.ts
 // TodoDetails.vue
 import { useTodo } from "./useTodo";
@@ -179,7 +179,7 @@ And we're back to the same problem we saw before. This time it's reactivity loss
 To retain prop reactivity across function boundary you can again use `toRef` function with a prop getter. You can also pass getter function directly.
 
 ::CodeBlock{language="ts" filename="useTodo.ts"}
-```ts
+```ts {4}
 import { toRef } from "vue";
 
 // use getter to retain props reactivity across function boundary
@@ -206,7 +206,7 @@ To do just that Vue has [`toValue`](https://vuejs.org/api/reactivity-utilities.h
 Let's now add `toValue` to unwrap `id` and keep `fetchTodo` function intact.
 
 ::CodeBlock{language="ts" filename="todoQueryOptions.ts"}
-```ts
+```ts {6-7}
 import { useQuery } from "@tanstack/vue-query";
 import { type MaybeRefOrGetter, toValue } from "vue";
 

@@ -1,0 +1,76 @@
+import antfu from "@antfu/eslint-config";
+import tailwindcss from "eslint-plugin-better-tailwindcss";
+
+export default antfu({
+  ignores: ["eslint.config.ts"],
+  stylistic: {
+    semi: true,
+    quotes: "double",
+  },
+  rules: {
+    "style/arrow-parens": ["error", "as-needed"],
+    "ts/strict-boolean-expressions": "off",
+    "pnpm/json-enforce-catalog": "off",
+    "pnpm/json-prefer-workspace-settings": "off",
+    "pnpm/json-valid-catalog": "off",
+  },
+  typescript: {
+    tsconfigPath: "tsconfig.json",
+  },
+  markdown: {
+    overrides: {
+      "import/consistent-type-specifier-style": "off",
+    },
+  },
+  vue: {
+    overrides: {
+      "vue/html-self-closing": [
+        "error",
+        {
+          html: {
+            void: "any",
+          },
+        },
+      ],
+    },
+  },
+}, {
+  extends: [
+    tailwindcss.configs["recommended-warn"],
+  ],
+  rules: {
+    "better-tailwindcss/enforce-consistent-line-wrapping": "off",
+  },
+  settings: {
+    "better-tailwindcss": {
+      entryPoint: "app/style.css",
+    },
+  },
+}, {
+  files: ["app/**/*.vue"],
+  rules: {
+    "vue/no-undef-components": "error",
+  },
+}, {
+  files: ["pnpm-workspace.yaml"],
+  rules: {
+    "pnpm/yaml-enforce-settings": [
+      "error",
+      {
+        settings: {
+          shellEmulator: true,
+          trustPolicy: "no-downgrade",
+        },
+      },
+    ],
+  },
+}, {
+  // Oxlint checks these rules on standalone JavaScript and TypeScript files.
+  files: ["**/*.{js,mjs,cjs,ts,mts,cts}"],
+  ignores: ["**/*.md/**", "**/*.vue/**"],
+  rules: {
+    "no-debugger": "off",
+    "no-dupe-keys": "off",
+    "no-unreachable": "off",
+  },
+});

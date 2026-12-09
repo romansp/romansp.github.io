@@ -45,37 +45,35 @@ defineOgImage("SimpleBlog.takumi", {
 </script>
 
 <template>
-  <div class="min-h-screen text-gray-900 antialiased dark:bg-gray-900 dark:text-slate-300">
-    <header>
-      <nav class="flex flex-col p-8 px-4 py-6">
-        <div class="flex gap-4">
-          <ul class="flex gap-2">
-            <li>
-              <NuxtLink class="underline" to="/">
-                Home
-              </NuxtLink>
-            </li>
-            <li>
-              <NuxtLink class="underline" to="/blog">
-                Blog
-              </NuxtLink>
-            </li>
-          </ul>
-          <ul class="ml-auto flex gap-2">
-            <li>
-              <a class="underline" href="https://github.com/romansp">GitHub</a>
-            </li>
-            <li>
-              <a class="underline" href="https://bsky.app/profile/paulau.dev">Bluesky</a>
-            </li>
-            <li>
-              <a class="underline" href="https://x.com/raman_paulau">X</a>
-            </li>
-          </ul>
-        </div>
+  <div class="mx-auto min-h-screen max-w-2xl text-gray-900 antialiased sm:px-6 dark:bg-gray-900 dark:text-slate-300">
+    <header class="mx-auto flex justify-center p-4">
+      <nav class="flex flex-1 justify-between gap-4">
+        <ul class="flex gap-2">
+          <li>
+            <NuxtLink class="underline" to="/">
+              Home
+            </NuxtLink>
+          </li>
+          <li>
+            <NuxtLink class="underline" to="/blog">
+              Blog
+            </NuxtLink>
+          </li>
+        </ul>
+        <ul class="ml-auto flex gap-2">
+          <li>
+            <a class="underline" href="https://github.com/romansp">GitHub</a>
+          </li>
+          <li>
+            <a class="underline" href="https://bsky.app/profile/paulau.dev">Bluesky</a>
+          </li>
+          <li>
+            <a class="underline" href="https://x.com/raman_paulau">X</a>
+          </li>
+        </ul>
       </nav>
     </header>
-    <div class="mx-auto flex max-w-6xl justify-center p-4 sm:px-6 lg:px-8 lg:py-16">
+    <div class="mx-auto flex justify-center p-4 lg:py-10">
       <NuxtPage class="min-w-0" />
     </div>
   </div>

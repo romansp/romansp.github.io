@@ -5,7 +5,10 @@ export default defineNuxtConfig({
     autoImport: false,
   },
 
-  components: false,
+  components: {
+    global: true,
+    dirs: ["~/components"],
+  },
 
   modules: [
     "@nuxtjs/sitemap",

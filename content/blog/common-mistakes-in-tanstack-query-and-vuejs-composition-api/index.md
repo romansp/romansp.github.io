@@ -51,7 +51,7 @@ const selectedTodo = ref();
 ::
 
 ::CodeBlock{language="vue" filename="TodosDetails.vue"}
-```vue {7-14}
+```vue
 // TodosDetails.vue
 <script setup lang='ts'>
 import { useQuery } from "@tanstack/vue-query";
@@ -102,7 +102,7 @@ Before revealing a solution to this issue let's take a step back and talk about 
 You may already know that object received by `defineProps` in Vue component uses `reactive()` proxy internally. It means that assignment of reactive property to another variable will disconnect reactivity.
 
 ::CodeBlock{language="ts" filename="reactive-state.ts"}
-```ts {3-9}
+```ts
 const state = reactive({ count: 0 });
 
 // 'count' is disconnected from 'state.count'
@@ -128,7 +128,7 @@ How can we make `useQuery` to detect changes to `queryKey`? Well, the good news 
 Let's do exactly that. Let's wrap `props.id` into Vue's or `toRef` to retain reactivity.
 
 ::CodeBlock{language="ts" filename="to-ref.ts"}
-```ts {4-10}
+```ts
 import { toRef } from "vue";
 
 const todosQuery = useQuery({
@@ -192,7 +192,7 @@ Let's also adjust `useTodo` composable to support reactive values.
 We can change `string` to `Ref<string>` to indicate that function expects ref string. But sometimes we still want to allow both ref and non-reactive values to get the most flexibility out of it. For that matter Vue offers [`MaybeRefOrGetter<T>`](https://vuejs.org/api/utility-types.html#maybereforgetter) type that was added in v3.3.
 
 ::CodeBlock{language="ts" filename="useTodo.ts"}
-```ts {1-9}
+```ts
 export function useTodo(id: MaybeRefOrGetter<string>) {
   // ...
 }
@@ -206,7 +206,7 @@ To do just that Vue has [`toValue`](https://vuejs.org/api/reactivity-utilities.h
 Let's now add `toValue` to unwrap `id` and keep `fetchTodo` function intact.
 
 ::CodeBlock{language="ts" filename="todoQueryOptions.ts"}
-```ts {5-8}
+```ts
 import { useQuery } from "@tanstack/vue-query";
 import { type MaybeRefOrGetter, toValue } from "vue";
 
@@ -248,7 +248,7 @@ Unfortunately examples in TanStack docs only give a basic usage example and don'
 You may not know but properties of `useQuery` options parameter accept reactive values. For example you can pass `computed()` value as your `queryKey` array or `enabled`.
 
 ::CodeBlock{language="ts" filename="computed-query-options.ts"}
-```ts {2-8}
+```ts
 const isEnabled = ref(true);
 
 useQuery({
@@ -260,7 +260,7 @@ useQuery({
 
 Even better - `options` object itself can be fully `computed` and `useQuery` will watch it too.
 ::CodeBlock{language="ts" filename="todoQueryOptions.ts"}
-```ts {1-4,8-15}
+```ts
 // allowed and options is watched
 useQuery(computed(() => {
   return queryOptions({

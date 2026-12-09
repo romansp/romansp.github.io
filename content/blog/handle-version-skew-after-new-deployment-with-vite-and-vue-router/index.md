@@ -43,7 +43,7 @@ We would like to handle such chunk loading errors. For example we could do a har
 Vite team [took care of this issue](https://vite.dev/guide/build.html#load-error-handling) and its runtime will trigger `vite:preloadError` event on `window` when Vite fails to load dynamic imports. `event.payload` will contain the original import error as well. If you call `event.preventDefault()`, the error will be considered handled and will not be rethrown.
 
 ::CodeBlock{language="ts" filename="vite-preload-error.ts"}
-```ts {1-3}
+```ts
 window.addEventListener("vite:preloadError", event => {
   // handle preload failure
 });
@@ -81,7 +81,7 @@ router.onError((error, to) => {
 So by now it's clear: currently running route navigation caused chunk preload error. We also have `to` object from Vue Router which tells us which route client is trying to navigate to. We can use this information to reload our app at target path and hopefully will receive correct chunk. App reload function at path could look like this:
 
 ::CodeBlock{language="ts" filename="reload-app.ts"}
-```ts {3-10}
+```ts
 import { joinURL } from "ufo";
 
 function reloadAppAtPath(to: RouteLocation) {
@@ -99,7 +99,7 @@ function reloadAppAtPath(to: RouteLocation) {
 At this point we have all the needed parts for our solution. We can combine it all together into a composable function.
 
 ::CodeBlock{language="ts" filename="chunk-reload.client.ts"}
-```ts {9-14,18-22}
+```ts
 import { joinURL } from "ufo";
 import { type RouteLocation, useRouter } from "vue-router";
 
@@ -139,7 +139,7 @@ export function useChunkPreloadErrorHandling() {
 And use it in app's root component:
 
 ::CodeBlock{language="vue" filename="app.vue"}
-```vue {1-5}
+```vue
 <script setup lang="ts">
 import { useChunkPreloadErrorHandling } from "./chunk-reload";
 

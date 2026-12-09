@@ -25,7 +25,7 @@ const searchTerm = ref("");
 Now let's connect `searchTerm` value to TanStack `useQuery` to perform data fetching.
 
 ::CodeBlock{language="vue" filename="SearchQuery.vue"}
-```vue {7-13}
+```vue
 <script setup lang="ts">
 async function search(searchTerm: string) {
   // omitted. perform server call, e.g. with 'axios', and return data
@@ -100,7 +100,7 @@ Naive and brute-force solution would be to attempt to wrap `queryFn` or `search`
 In our case instead of debouncing `queryFn` we're going to debounce the value of `queryFn`. It does sound strange so let me show you can achieve this with VueUse.
 
 ::CodeBlock{language="vue" filename="DebouncedSearch.vue"}
-```vue {4-7}
+```vue
 <script setup lang="ts">
 import { refDebounced } from "@vueuse/core";
 
@@ -124,7 +124,7 @@ Here we're using [refDebounced](https://vueuse.org/shared/refDebounced/) from Vu
 Next let's update `useQuery` to use debounced ref instead.
 
 ::CodeBlock{language="ts" filename="useDebouncedSearch.ts"}
-```ts {1-8}
+```ts
 const { data } = useQuery({
   queryKey: ["search", searchTermDebounced],
   queryFn: () => {
@@ -144,7 +144,7 @@ I found this solution to query debouncing very effective and elegant. It clearly
 
 Complete source code for debounced search implementation:
 ::CodeBlock{language="vue" filename="DebouncedSearch.vue"}
-```vue {4-7,13-19}
+```vue
 <script setup lang="ts">
 import { useQuery } from "@tanstack/vue-query";
 import { refDebounced } from "@vueuse/core";

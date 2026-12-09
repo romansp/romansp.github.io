@@ -10,7 +10,7 @@
     "vscode": {
       "extensions": [
         "Vue.volar",
-        "dbaeumer.vscode-eslint",
+        "oxc.oxc-vscode",
         "bradlc.vscode-tailwindcss",
         "nuxtr.nuxtr-vscode"
       ]

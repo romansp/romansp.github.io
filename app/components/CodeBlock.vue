@@ -1,5 +1,7 @@
 <script setup lang="ts">
-defineProps<{
+import { useClipboard } from "@vueuse/core";
+
+const props = defineProps<{
   code?: string;
   language?: string | null;
   filename?: string | null;
@@ -7,6 +9,10 @@ defineProps<{
   meta?: string | null;
   class?: string | null;
 }>();
+
+const { copy, copied, isSupported } = useClipboard({
+  source: () => props.code ?? "",
+});
 </script>
 
 <template>
@@ -15,9 +21,20 @@ defineProps<{
       class="flex min-h-9 items-center justify-between gap-4 border-b border-gray-900/10 px-3.5 py-2 font-mono text-[0.6875rem] leading-none tracking-[0.02em] text-gray-600 dark:border-white/10 dark:text-white/60"
     >
       <span class="truncate">{{ filename || "snippet" }}</span>
-      <span v-if="language && language !== 'text'" class="shrink-0 text-gray-500 uppercase dark:text-white/40">
-        {{ language }}
-      </span>
+      <div class="flex shrink-0 items-center gap-3">
+        <button
+          type="button"
+          class="text-gray-500 transition-colors hover:text-gray-950 disabled:cursor-not-allowed disabled:opacity-50 dark:text-white/40 dark:hover:text-white"
+          :disabled="!isSupported"
+          :aria-label="copied ? 'Code copied' : 'Copy code'"
+          @click="copy()"
+        >
+          {{ copied ? "Copied" : "Copy" }}
+        </button>
+        <span v-if="language && language !== 'text'" class="text-gray-500 uppercase dark:text-white/40">
+          {{ language }}
+        </span>
+      </div>
     </div>
     <slot />
   </div>

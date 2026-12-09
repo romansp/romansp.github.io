@@ -21,11 +21,11 @@ const { data: articles } = await useAsyncData(route.path, () => queryCollection(
 </script>
 
 <template>
-  <main>
-    <h1 class="mb-6 text-3xl">
+  <main class="prose dark:prose-invert">
+    <h1>
       Blog
     </h1>
-    <ul class="space-y-4">
+    <ul class="not-prose space-y-4">
       <li
         v-for="article in articles"
         :key="article.id"

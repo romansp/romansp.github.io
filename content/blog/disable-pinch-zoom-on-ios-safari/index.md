@@ -13,7 +13,7 @@ If you're like me and think just slap `maximum-scale=1` and `user-scalable=no` d
 
 Modern and robust way to achieve this is by applying `touch-action` CSS property. To disable pinch zoom on iOS Safari I used the following CSS:
 
-::CodeBlock{language="css" filename="snippet.css"}
+::CodeBlock{language="css" filename="styles.css"}
 ```css
 * {
   touch-action: pan-x pan-y;

@@ -19,14 +19,6 @@ export default defineNuxtConfig({
     "nuxt-seo-utils",
   ],
 
-  mdc: {
-    components: {
-      map: {
-        pre: "CodeBlock",
-      },
-    },
-  },
-
   css: ["~/style.css"],
 
   vite: {

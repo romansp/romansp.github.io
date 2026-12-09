@@ -11,7 +11,7 @@ Today I would like to share really neat and efficient solution how to create deb
 We'll begin with a `searchTerm` to store typed in text. Let's bind it to `<input>` with the help of `v-model` directive. Of course we'll use `ref` primitive from Vue.js to keep it reactive.
 
 ::CodeBlock{language="vue" filename="SearchInput.vue"}
-```vue {1-6}
+```vue
 <script setup lang="ts">
 const searchTerm = ref("");
 </script>
@@ -55,7 +55,7 @@ Our `search` function call inside `queryFn` uses `searchTerm` value which means 
 Key point here is to avoid reactivity loss of `searchTerm` inside `useQuery`. This is crucial to render data correctly. To achieve that pass ref-like entries into `queryKey` as-is. TanStack will automatically unwrap and setup a watcher for ref-like entries in `queryKey` array. Also `queryKey` itself can be declared as `ref` or `computed`.
 
 ::CodeBlock{language="ts" filename="query-options.ts"}
-```ts {3-5}
+```ts
 import { computed } from "vue";
 
 useQuery({
@@ -73,7 +73,7 @@ To better understand reactivity loss issues check out [my previous blog post](/b
 Let's keep moving. After running our implementation you may notice that query executes with empty query value as soon as component mounts. This is because for Query it's perfectly valid and it automatically runs `queryFn` on mount. Let's fix this by providing `enabled` flag. Also notice we use `computed` to keep reactivity and cast `searchTerm` to boolean.
 
 ::CodeBlock{language="ts" filename="query-options-enabled.ts"}
-```ts {3-5}
+```ts
 import { computed } from "vue";
 
 const { data } = useQuery({

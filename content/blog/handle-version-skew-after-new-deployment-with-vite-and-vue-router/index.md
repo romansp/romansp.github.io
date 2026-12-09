@@ -17,7 +17,7 @@ When building Vue app JavaScript bundle can become quite large and affect page l
 Vue Router supports lazy loading routes via dynamic imports out of the box:
 
 ::CodeBlock{language="ts" filename="router.ts"}
-```ts {5-6}
+```ts
 const router = createRouter({
   // ...
   routes: [
@@ -57,7 +57,7 @@ Pull request for adding `vite:preloadError` from Daniel Roe in Vite repository [
 We also need to combine Vite runtime error with the Vue Router navigation to reload the app. We would start by keeping track of errors coming from `vite:preloadError` event.
 
 ::CodeBlock{language="ts" filename="chunk-errors.ts"}
-```ts {3-5}
+```ts
 const chunkErrors = new Set<Error>();
 
 window.addEventListener("vite:preloadError", event => {
@@ -69,7 +69,7 @@ window.addEventListener("vite:preloadError", event => {
 Because we didn't call `preventDefault` errors will bubble higher and eventually will be captured by `route.onError` error handler. Let's check if that's the same error that was just thrown by `vite:preloadError`. If it's indeed the same error - we can do our error handling.
 
 ::CodeBlock{language="ts" filename="router-error.ts"}
-```ts {1-4}
+```ts
 router.onError((error, to) => {
   if (chunkErrors.has(error)) {
     // we just saw this error in `vite:preloadError`, let's handle it

@@ -21,7 +21,7 @@ I see this one the most. Let's take a look at the following example: we have 2 c
 `TodoList` will show a list of all Todo items. It allows to change currently selected Todo to reveal its details in `TodoDetails`. Component `TodoDetails` accepts single `id` as a prop via `defineProps`. It also fetches Todo details using TanStack Query and displays them together with `id` prop.
 
 ::CodeBlock{language="ts" filename="fetchTodo.ts"}
-```ts {1-4}
+```ts
 export async function fetchTodo(id: string) {
   const response = await fetch(`https://api.example/todos/${id}`);
   return response.json();
@@ -30,7 +30,7 @@ export async function fetchTodo(id: string) {
 ::
 
 ::CodeBlock{language="vue" filename="Todos.vue"}
-```vue {10-15}
+```vue
 // Todos.vue
 <script setup lang='ts'>
 import { ref } from "vue";
@@ -79,7 +79,7 @@ Looks fairly simple. You click on "Details" button for multiple Todos. You then 
 At this point you may think, okay let's manually watch `id` prop change and then refetch the query. Well certainly this should work now!
 
 ::CodeBlock{language="ts" filename="query-refetch.ts"}
-```ts {2-4}
+```ts
 // Trust me there's a better way!
 watch(() => props.id, () => {
   todosQueries.refetch();
@@ -151,7 +151,7 @@ Just like that we got rid of manual `watch` and let `useQuery` to handle prop ch
 Another very common mistake occurs around wrapping `useQuery` in a custom composable. Maybe to have a named composable or just reuse in another component. It usually goes like this:
 
 ::CodeBlock{language="ts" filename="useTodo.ts"}
-```ts {1-4}
+```ts
 // useTodo.ts
 // TodoDetails.vue
 import { useTodo } from "./useTodo";
@@ -179,7 +179,7 @@ And we're back to the same problem we saw before. This time it's reactivity loss
 To retain prop reactivity across function boundary you can again use `toRef` function with a prop getter. You can also pass getter function directly.
 
 ::CodeBlock{language="ts" filename="useTodo.ts"}
-```ts {1-4}
+```ts
 import { toRef } from "vue";
 
 // use getter to retain props reactivity across function boundary
@@ -226,7 +226,7 @@ Need to mention that we don't use `toValue` in `queryKey`. This is intentional. 
 You may be already familiar with [`queryOptions`](https://tanstack.com/query/latest/docs/framework/vue/guides/query-options) helper TanStack added in v5 just recently. It allows to share `queryKey` and `queryFn` between multiple places, yet keep them co-located to one another.
 
 ::CodeBlock{language="ts" filename="reactive-query.ts"}
-```ts {1-4}
+```ts
 function todoQueryOptions(id: string) {
   return queryOptions({
     queryKey: ["todos", id],

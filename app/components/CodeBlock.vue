@@ -22,9 +22,6 @@ const { copy, copied, isSupported } = useClipboard({
     >
       <span class="truncate">{{ filename || "snippet" }}</span>
       <div class="flex shrink-0 items-center gap-3">
-        <span v-if="language && language !== 'text'" class="text-gray-500 uppercase dark:text-white/40">
-          {{ language }}
-        </span>
         <button
           type="button"
           class="text-gray-500 transition-colors hover:text-gray-950 disabled:cursor-not-allowed disabled:opacity-50 dark:text-white/40 dark:hover:text-white"
@@ -34,6 +31,9 @@ const { copy, copied, isSupported } = useClipboard({
         >
           {{ copied ? "Copied" : "Copy" }}
         </button>
+        <span v-if="language && language !== 'text'" class="text-gray-500 uppercase dark:text-white/40">
+          {{ language }}
+        </span>
       </div>
     </div>
     <slot />

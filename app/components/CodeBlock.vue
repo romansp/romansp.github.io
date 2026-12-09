@@ -10,7 +10,7 @@ const props = defineProps<{
   class?: string | null;
 }>();
 
-const { copy, copied, isSupported } = useClipboard({
+const { copy, copied } = useClipboard({
   source: () => props.code ?? "",
 });
 </script>
@@ -24,8 +24,7 @@ const { copy, copied, isSupported } = useClipboard({
       <div class="flex shrink-0 items-center gap-3">
         <button
           type="button"
-          class="text-gray-500 transition-colors hover:text-gray-950 disabled:cursor-not-allowed disabled:opacity-50 dark:text-white/40 dark:hover:text-white"
-          :disabled="!isSupported"
+          class="text-gray-500 transition-colors hover:text-gray-950 dark:text-white/40 dark:hover:text-white"
           :aria-label="copied ? 'Code copied' : 'Copy code'"
           @click="copy()"
         >

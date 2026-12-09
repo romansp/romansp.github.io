@@ -100,7 +100,7 @@ Naive and brute-force solution would be to attempt to wrap `queryFn` or `search`
 In our case instead of debouncing `queryFn` we're going to debounce the value of `queryFn`. It does sound strange so let me show you can achieve this with VueUse.
 
 ::CodeBlock{language="vue" filename="DebouncedSearch.vue"}
-```vue
+```vue {7}
 <script setup lang="ts">
 import { refDebounced } from "@vueuse/core";
 
@@ -124,7 +124,7 @@ Here we're using [refDebounced](https://vueuse.org/shared/refDebounced/) from Vu
 Next let's update `useQuery` to use debounced ref instead.
 
 ::CodeBlock{language="ts" filename="useDebouncedSearch.ts"}
-```ts
+```ts {2,5}
 const { data } = useQuery({
   queryKey: ["search", searchTermDebounced],
   queryFn: () => {

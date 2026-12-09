@@ -17,7 +17,7 @@ When building Vue app JavaScript bundle can become quite large and affect page l
 Vue Router supports lazy loading routes via dynamic imports out of the box:
 
 ::CodeBlock{language="ts" filename="router.ts"}
-```ts
+```ts {6}
 const router = createRouter({
   // ...
   routes: [
@@ -99,7 +99,7 @@ function reloadAppAtPath(to: RouteLocation) {
 At this point we have all the needed parts for our solution. We can combine it all together into a composable function.
 
 ::CodeBlock{language="ts" filename="chunk-reload.client.ts"}
-```ts
+```ts {25,29-30}
 import { joinURL } from "ufo";
 import { type RouteLocation, useRouter } from "vue-router";
 

@@ -40,6 +40,8 @@ export default antfu({
   ],
   rules: {
     "better-tailwindcss/enforce-consistent-line-wrapping": "off",
+    // Typography uses not-prose as a selector, not a generated utility.
+    "better-tailwindcss/no-unknown-classes": ["warn", { ignore: ["^not-prose$"] }],
   },
   settings: {
     "better-tailwindcss": {

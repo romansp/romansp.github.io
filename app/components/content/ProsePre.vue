@@ -26,14 +26,14 @@ const { copy, copied } = useClipboard({
       <div class="flex shrink-0 items-center gap-3">
         <button
           type="button"
-          class="inline-grid min-h-11 min-w-11 place-items-center rounded-sm text-gray-600 transition-colors hover:text-gray-950 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sky-600 disabled:cursor-not-allowed disabled:opacity-50 dark:text-white/60 dark:hover:text-white dark:focus-visible:outline-sky-300"
+          class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-sm leading-none transition-colors hover:text-gray-950 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sky-600 disabled:cursor-not-allowed disabled:opacity-50 dark:hover:text-white dark:focus-visible:outline-sky-300"
           :aria-label="copied ? 'Code copied' : 'Copy code'"
           :disabled="!props.code?.trim()"
           @click="copy()"
         >
-          {{ copied ? "Copied" : "Copy" }}
+          <span>{{ copied ? "Copied" : "Copy" }}</span>
         </button>
-        <span v-if="language && language !== 'text'" class="text-gray-500 uppercase dark:text-white/40">
+        <span v-if="language && language !== 'text'" class="uppercase">
           {{ language }}
         </span>
       </div>

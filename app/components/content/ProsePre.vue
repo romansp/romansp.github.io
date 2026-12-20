@@ -40,17 +40,17 @@ const { copy, copied } = useClipboard({
     </div>
     <pre
       v-bind="$attrs"
-      :class="props.class"
+      :class="[props.class, $style.pre]"
     ><slot /></pre>
   </div>
 </template>
 
-<style scoped>
-pre :deep(code .line) {
+<style module>
+.pre code :global(.line) {
   display: block;
 }
 
-pre :deep(code .line.highlight) {
+.pre code :global(.line.highlight) {
   background-color: color-mix(in oklab, var(--color-sky-500) 20%, transparent);
 }
 </style>

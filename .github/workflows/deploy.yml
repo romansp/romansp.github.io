@@ -30,6 +30,8 @@ jobs:
           lint_pid=$!
           pnpm nuxt build --preset github_pages
           wait "$lint_pid"
+      - name: Stamp Pages artifact
+        run: python3 .github/scripts/pages-smoke.py stamp "$GITHUB_SHA"
       - name: Upload artifact
         if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
         uses: actions/upload-pages-artifact@v5
@@ -41,6 +43,8 @@ jobs:
     if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
     # Add a dependency to the build job
     needs: build
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
     # Grant GITHUB_TOKEN the permissions required to make a Pages deployment
     permissions:
       pages: write # to deploy to Pages
@@ -55,3 +59,15 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+  smoke:
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - name: Verify deployed revision
+        env:
+          PAGES_URL: ${{ needs.deploy.outputs.page_url }}
+        run: python3 .github/scripts/pages-smoke.py check "$GITHUB_SHA" --url "$PAGES_URL"

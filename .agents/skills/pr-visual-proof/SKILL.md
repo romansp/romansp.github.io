@@ -15,16 +15,9 @@ Show what actually changed in the pull request. Use real browser captures of ren
 
 ## Run the blog capture helper
 
-From the repository root, with Git, Node 24, pnpm, npm and Python 3 available:
+From the repository root, pass the PR’s full base and head SHAs. The helper requires Git, Node 24, pnpm, npm, and Python 3.
 
 ```bash
-# Optional: fetch the current PR refs and get both SHAs with authenticated gh.
-pr=123
-git fetch origin
-git fetch origin "refs/pull/$pr/head"
-gh api "repos/romansp/romansp.github.io/pulls/$pr" --jq '[.base.sha, .head.sha] | @tsv'
-
-# Pass the returned full SHAs in bottom-to-top order.
 bash .agents/skills/pr-visual-proof/scripts/capture.sh BASE_SHA HEAD_SHA / /blog/
 ```
 

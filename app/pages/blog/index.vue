@@ -22,9 +22,16 @@ const { data: articles } = await useAsyncData(route.path, () => queryCollection(
 
 <template>
   <main class="prose dark:prose-invert">
-    <h1>
-      Blog
-    </h1>
+    <header class="flex items-baseline justify-between gap-4">
+      <h1>
+        Blog
+      </h1>
+      <a
+        href="/rss.xml"
+        type="application/rss+xml"
+        aria-label="Subscribe via RSS"
+      >RSS</a>
+    </header>
     <ul class="not-prose space-y-4">
       <li
         v-for="article in articles"

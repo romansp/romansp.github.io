@@ -5,6 +5,7 @@ import { defineOgImage, useHead, useRoute, useSeoMeta } from "#imports";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "./constants";
 
 const route = useRoute();
+const headerLinkClass = "underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-600 dark:focus-visible:outline-sky-300";
 
 useHead({
   titleTemplate: titleChunk => {
@@ -47,36 +48,58 @@ defineOgImage("SimpleBlog.takumi", {
 <template>
   <div class="mx-auto min-h-screen max-w-2xl text-gray-900 antialiased sm:px-6 dark:bg-gray-900 dark:text-slate-300">
     <header class="mx-auto flex justify-center p-4">
-      <nav class="flex flex-1 justify-between gap-4 [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-4 [&_a:focus-visible]:outline-sky-600 dark:[&_a:focus-visible]:outline-sky-300">
+      <nav class="flex flex-1 justify-between gap-4">
         <ul class="flex gap-2">
           <li>
-            <NuxtLink class="underline" to="/">
+            <NuxtLink :class="headerLinkClass" to="/">
               Home
             </NuxtLink>
           </li>
           <li>
-            <NuxtLink class="underline" to="/blog">
+            <NuxtLink :class="headerLinkClass" to="/blog">
               Blog
             </NuxtLink>
           </li>
         </ul>
         <ul class="ml-auto flex flex-wrap justify-end gap-2">
           <li>
-            <a class="underline" href="https://github.com/romansp">GitHub</a>
+            <NuxtLink
+              :class="headerLinkClass"
+              to="https://github.com/romansp"
+              no-rel
+            >
+              GitHub
+            </NuxtLink>
           </li>
           <li>
-            <a class="underline" href="https://bsky.app/profile/paulau.dev">Bluesky</a>
+            <NuxtLink
+              :class="headerLinkClass"
+              to="https://bsky.app/profile/paulau.dev"
+              no-rel
+            >
+              Bluesky
+            </NuxtLink>
           </li>
           <li>
-            <a class="underline" href="https://x.com/raman_paulau">X</a>
+            <NuxtLink
+              :class="headerLinkClass"
+              to="https://x.com/raman_paulau"
+              no-rel
+            >
+              X
+            </NuxtLink>
           </li>
           <li>
-            <a
-              class="underline"
-              href="/rss.xml"
+            <NuxtLink
+              :class="headerLinkClass"
+              to="/rss.xml"
+              trailing-slash="remove"
               type="application/rss+xml"
               aria-label="Subscribe via RSS"
-            >RSS</a>
+              external
+            >
+              RSS
+            </NuxtLink>
           </li>
         </ul>
       </nav>

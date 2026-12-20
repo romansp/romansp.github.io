@@ -42,7 +42,7 @@ if (page.value) {
       v-if="page"
       class="prose dark:prose-invert"
     >
-      <h1 class="mb-0 text-balance">
+      <h1 class="mb-0">
         {{ page.title }}
       </h1>
       <div>

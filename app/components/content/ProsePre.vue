@@ -23,20 +23,15 @@ const { copy, copied } = useClipboard({
       class="flex min-h-9 items-center justify-between gap-4 border-b border-gray-900/10 px-3.5 font-mono text-[0.6875rem] leading-none tracking-[0.02em] text-gray-600 dark:border-white/10 dark:text-white/60"
     >
       <span class="truncate">{{ filename || "snippet" }}</span>
-      <div class="flex shrink-0 items-center gap-3">
-        <button
-          type="button"
-          class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-sm leading-none transition-colors hover:text-gray-950 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sky-600 disabled:cursor-not-allowed disabled:opacity-50 dark:hover:text-white dark:focus-visible:outline-sky-300"
-          :aria-label="copied ? 'Code copied' : 'Copy code'"
-          :disabled="!props.code?.trim()"
-          @click="copy()"
-        >
-          <span>{{ copied ? "Copied" : "Copy" }}</span>
-        </button>
-        <span v-if="language && language !== 'text'" class="uppercase">
-          {{ language }}
-        </span>
-      </div>
+      <button
+        type="button"
+        class="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-sm leading-none transition-colors hover:text-gray-950 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sky-600 disabled:cursor-not-allowed disabled:opacity-50 dark:hover:text-white dark:focus-visible:outline-sky-300"
+        :aria-label="copied ? 'Code copied' : 'Copy code'"
+        :disabled="!props.code?.trim()"
+        @click="copy()"
+      >
+        <span>{{ copied ? "Copied" : "Copy" }}</span>
+      </button>
     </div>
     <pre
       v-bind="$attrs"

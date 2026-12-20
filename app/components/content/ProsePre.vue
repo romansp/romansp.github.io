@@ -49,4 +49,8 @@ const { copy, copied } = useClipboard({
 pre :deep(code .line) {
   display: block;
 }
+
+pre :deep(code .line.highlight) {
+  background-color: color-mix(in oklab, var(--color-sky-500) 20%, transparent);
+}
 </style>

@@ -40,6 +40,8 @@ def stamp(output, sha):
     for page in PAGES:
         file = output / page.strip("/") / "index.html"
         html = file.read_text(encoding="utf-8")
+        if not re.search(r"</body>\s*</html>\s*\Z", html, re.I):
+            raise ValueError(f"Expected {file} to end with a closing HTML tag")
         tag = f'<meta name="{SHA_META}" content="{sha}">'
         html, count = re.subn(r"</head>", tag + "</head>", html, count=1, flags=re.I)
         if count != 1:

@@ -40,6 +40,13 @@ export default defineNuxtConfig({
     trailingSlash: true,
   },
 
+  nitro: {
+    prerender: {
+      // Both spellings write to blog/index.html. Only render the canonical one.
+      routes: ["/blog/"],
+      ignore: [/^\/blog$/],
+    },
+  },
   routeRules: {
     "/rss.xml": { prerender: true },
   },

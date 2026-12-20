@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import { NuxtLink, NuxtPage } from "#components";
+import { NuxtPage } from "#components";
 import { defineOgImage, useHead, useRoute, useSeoMeta } from "#imports";
+import HeaderLink from "./components/HeaderLink.vue";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "./constants";
 
 const route = useRoute();
-const headerLinkClass = "underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-600 dark:focus-visible:outline-sky-300";
 
 useHead({
   titleTemplate: titleChunk => {
@@ -51,47 +51,43 @@ defineOgImage("SimpleBlog.takumi", {
       <nav class="flex flex-1 justify-between gap-4">
         <ul class="flex gap-2">
           <li>
-            <NuxtLink :class="headerLinkClass" to="/">
+            <HeaderLink to="/">
               Home
-            </NuxtLink>
+            </HeaderLink>
           </li>
           <li>
-            <NuxtLink :class="headerLinkClass" to="/blog">
+            <HeaderLink to="/blog">
               Blog
-            </NuxtLink>
+            </HeaderLink>
           </li>
         </ul>
         <ul class="ml-auto flex flex-wrap justify-end gap-2">
           <li>
-            <NuxtLink
-              :class="headerLinkClass"
+            <HeaderLink
               to="https://github.com/romansp"
               no-rel
             >
               GitHub
-            </NuxtLink>
+            </HeaderLink>
           </li>
           <li>
-            <NuxtLink
-              :class="headerLinkClass"
+            <HeaderLink
               to="https://bsky.app/profile/paulau.dev"
               no-rel
             >
               Bluesky
-            </NuxtLink>
+            </HeaderLink>
           </li>
           <li>
-            <NuxtLink
-              :class="headerLinkClass"
+            <HeaderLink
               to="https://x.com/raman_paulau"
               no-rel
             >
               X
-            </NuxtLink>
+            </HeaderLink>
           </li>
           <li>
-            <NuxtLink
-              :class="headerLinkClass"
+            <HeaderLink
               to="/rss.xml"
               trailing-slash="remove"
               type="application/rss+xml"
@@ -99,7 +95,7 @@ defineOgImage("SimpleBlog.takumi", {
               external
             >
               RSS
-            </NuxtLink>
+            </HeaderLink>
           </li>
         </ul>
       </nav>

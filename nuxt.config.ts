@@ -40,6 +40,21 @@ export default defineNuxtConfig({
     trailingSlash: true,
   },
 
+  hooks: {
+    "pages:extend": (pages) => {
+      const pending = [...pages];
+      for (const page of pending) {
+        // Match NuxtLink's slash policy for concrete page routes, not router patterns.
+        if (page.path && !page.path.includes(":") && !page.path.endsWith("/")) {
+          page.path += "/";
+        }
+        if (page.children) {
+          pending.push(...page.children);
+        }
+      }
+    },
+  },
+
   nitro: {
     hooks: {
       "prerender:done": ({ prerenderedRoutes }) => {

@@ -25,12 +25,21 @@ const { copy, copied } = useClipboard({
       <span class="truncate">{{ filename || "snippet" }}</span>
       <button
         type="button"
-        class="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-sm leading-none transition-colors hover:text-gray-950 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sky-600 disabled:cursor-not-allowed disabled:opacity-50 dark:hover:text-white dark:focus-visible:outline-sky-300"
+        class="inline-grid min-h-11 min-w-11 shrink-0 place-items-center rounded-sm leading-none transition-colors hover:text-gray-950 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sky-600 disabled:cursor-not-allowed disabled:opacity-50 dark:hover:text-white dark:focus-visible:outline-sky-300"
         :aria-label="copied ? 'Code copied' : 'Copy code'"
         :disabled="!props.code?.trim()"
         @click="copy()"
       >
-        <span>{{ copied ? "Copied" : "Copy" }}</span>
+        <span
+          class="col-start-1 row-start-1"
+          :class="{ invisible: copied }"
+          aria-hidden="true"
+        >Copy</span>
+        <span
+          class="col-start-1 row-start-1"
+          :class="{ invisible: !copied }"
+          aria-hidden="true"
+        >Copied</span>
       </button>
     </div>
     <pre

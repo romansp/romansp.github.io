@@ -46,7 +46,7 @@ build() {
   git -C "$root" worktree add --quiet --detach "$scratch/$side" "$sha"
   (
     cd "$scratch/$side"
-    pnpm install --frozen-lockfile
+    pnpm install --frozen-lockfile --store-dir "$scratch/pnpm-store"
     ./node_modules/.bin/nuxt build --preset github_pages
     test -f .output/public/index.html
   )

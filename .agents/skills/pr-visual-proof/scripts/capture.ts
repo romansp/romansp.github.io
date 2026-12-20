@@ -3,6 +3,10 @@ import { join } from "node:path";
 import { chromium } from "playwright";
 
 const [out, base, head, before, after, ...routes] = process.argv.slice(2);
+if (!out || !base || !head || !before || !after) {
+  throw new Error("Expected an output directory, two revisions, and two server origins");
+}
+
 const viewports = {
   desktop: { width: 1280, height: 800 },
   mobile: { width: 390, height: 800 },
@@ -14,7 +18,7 @@ const contextOptions = {
   locale: "en-US",
   reducedMotion: "reduce",
   timezoneId: "UTC",
-};
+} as const;
 const browser = await chromium.launch({
   executablePath: process.env.PROOF_CHROMIUM || undefined,
 });

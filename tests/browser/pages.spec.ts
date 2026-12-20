@@ -5,11 +5,11 @@ test("read a blog post from the built Pages artifact", async ({ baseURL, page })
     throw new Error("A local Pages base URL is required");
   }
   const assetTypes = new Set(["script", "stylesheet"]);
-  const loadedAssets = new Set();
-  const errors = [];
+  const loadedAssets = new Set<string>();
+  const errors: string[] = [];
   const origin = new URL(baseURL).origin;
 
-  function isLocalAsset(url, type) {
+  function isLocalAsset(url: string, type: string) {
     return new URL(url).origin === origin && assetTypes.has(type);
   }
 
@@ -56,7 +56,7 @@ test("the document surface follows a color scheme override without reloading", a
 
   const root = page.locator("html");
   const body = page.locator("body");
-  const background = () => root.evaluate(element => getComputedStyle(element).backgroundColor);
+  const background = async () => root.evaluate(element => getComputedStyle(element).backgroundColor);
 
   await expect(root).toHaveCSS("color-scheme", /^(?:light only|only light)$/);
   const light = await background();

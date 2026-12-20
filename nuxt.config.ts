@@ -30,7 +30,12 @@ export default defineNuxtConfig({
   typescript: {
     typeCheck: true,
     tsConfig: {
-      include: ["../content.config.ts"],
+      include: [
+        "../content.config.ts",
+        "../lint-staged.config.ts",
+        "../playwright.config.ts",
+        "../tests/browser/**/*.ts",
+      ],
     },
   },
 

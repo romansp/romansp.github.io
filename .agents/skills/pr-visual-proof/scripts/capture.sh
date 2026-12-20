@@ -87,10 +87,10 @@ npm install --cache "$scratch/npm-cache" --prefix "$scratch/tools" --no-save --n
 if [[ -z "${PROOF_CHROMIUM:-}" ]]; then
   PLAYWRIGHT_BROWSERS_PATH="$scratch/browsers" "$scratch/tools/node_modules/.bin/playwright" install chromium --only-shell
 fi
-cp "$script_dir/capture.mjs" "$scratch/tools/capture.mjs"
+cp "$script_dir/capture.ts" "$scratch/tools/capture.ts"
 
 start_server before
 before_url="http://127.0.0.1:$server_port"
 start_server after
 after_url="http://127.0.0.1:$server_port"
-PLAYWRIGHT_BROWSERS_PATH="$scratch/browsers" node "$scratch/tools/capture.mjs" "$out" "$base" "$head" "$before_url" "$after_url" "$@"
+PLAYWRIGHT_BROWSERS_PATH="$scratch/browsers" node "$scratch/tools/capture.ts" "$out" "$base" "$head" "$before_url" "$after_url" "$@"

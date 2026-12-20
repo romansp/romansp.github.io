@@ -89,14 +89,17 @@ defineOgImage("SimpleBlog.takumi", {
             </NuxtLink>
           </li>
           <li>
-            <a
+            <NuxtLink
               class="underline"
-              href="/rss.xml"
+              to="/rss.xml"
+              trailing-slash="remove"
+              no-prefetch
               type="application/rss+xml"
               aria-label="Subscribe via RSS"
+              external
             >
               RSS
-            </a>
+            </NuxtLink>
           </li>
         </ul>
       </nav>

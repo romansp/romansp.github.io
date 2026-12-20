@@ -66,4 +66,13 @@ export default antfu({
       },
     ],
   },
+}, {
+  // Oxlint checks these rules on standalone JavaScript and TypeScript files.
+  files: ["**/*.{js,mjs,cjs,ts,mts,cts}"],
+  ignores: ["**/*.md/**", "**/*.vue/**"],
+  rules: {
+    "no-debugger": "off",
+    "no-dupe-keys": "off",
+    "no-unreachable": "off",
+  },
 });

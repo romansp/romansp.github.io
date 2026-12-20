@@ -26,7 +26,7 @@ jobs:
       - name: Lint and build
         shell: bash
         run: |
-          pnpm exec eslint --max-warnings 0 . &
+          pnpm lint &
           lint_pid=$!
           pnpm nuxt build --preset github_pages
           wait "$lint_pid"

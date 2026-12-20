@@ -1,3 +1,3 @@
 export default {
-  "*.{js,ts,vue}": "eslint --fix",
+  "*.{js,ts,vue}": ["oxlint --fix --deny-warnings", "eslint --fix --no-warn-ignored --max-warnings 0"],
 };

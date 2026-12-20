@@ -70,7 +70,7 @@ export default defineNuxtConfig({
           theme: {
             default: "github-dark-dimmed",
             dark: "github-dark-dimmed",
-            light: "github-light",
+            light: "github-light-high-contrast",
           },
         },
       },

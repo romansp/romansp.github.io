@@ -1,8 +1,6 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
-@custom-variant dark (&:where(.dark, .dark *));
-
 @custom-variant can-hover {
   @media (hover: hover) {
     @slot;
@@ -10,11 +8,27 @@
 }
 
 @layer base {
+  :root {
+    color-scheme: light dark;
+    @apply bg-white dark:bg-gray-900;
+  }
+
   a[href]:focus-visible {
     @apply outline-2 outline-offset-4 outline-sky-600;
 
     @variant dark {
       @apply outline-sky-300;
     }
+  }
+}
+
+/* Nuxt MDC emits class-based theme selectors. Use its light tokens on a light system. */
+@media (prefers-color-scheme: light) {
+  :root .shiki span {
+    color: var(--shiki-light);
+    background: var(--shiki-light-bg);
+    font-style: var(--shiki-light-font-style);
+    font-weight: var(--shiki-light-font-weight);
+    text-decoration: var(--shiki-light-text-decoration);
   }
 }

@@ -83,7 +83,7 @@ build before "$base"
 build after "$head"
 
 mkdir -p "$scratch/tools"
-npm install --prefix "$scratch/tools" --no-save --no-fund --no-audit playwright@1.57.0
+npm install --cache "$scratch/npm-cache" --prefix "$scratch/tools" --no-save --no-fund --no-audit playwright@1.57.0
 if [[ -z "${PROOF_CHROMIUM:-}" ]]; then
   PLAYWRIGHT_BROWSERS_PATH="$scratch/browsers" "$scratch/tools/node_modules/.bin/playwright" install chromium --only-shell
 fi

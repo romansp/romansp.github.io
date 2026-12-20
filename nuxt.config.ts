@@ -40,6 +40,10 @@ export default defineNuxtConfig({
     trailingSlash: true,
   },
 
+  routeRules: {
+    "/rss.xml": { prerender: true },
+  },
+
   sitemap: {
     zeroRuntime: true,
   },

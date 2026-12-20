@@ -1,8 +1,7 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import { NuxtPage } from "#components";
+import { NuxtLink, NuxtPage } from "#components";
 import { defineOgImage, useHead, useRoute, useSeoMeta } from "#imports";
-import HeaderLink from "./components/HeaderLink.vue";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "./constants";
 
 const route = useRoute();
@@ -51,43 +50,47 @@ defineOgImage("SimpleBlog.takumi", {
       <nav class="flex flex-1 justify-between gap-4">
         <ul class="flex gap-2">
           <li>
-            <HeaderLink to="/">
+            <NuxtLink class="underline" to="/">
               Home
-            </HeaderLink>
+            </NuxtLink>
           </li>
           <li>
-            <HeaderLink to="/blog">
+            <NuxtLink class="underline" to="/blog">
               Blog
-            </HeaderLink>
+            </NuxtLink>
           </li>
         </ul>
-        <ul class="ml-auto flex flex-wrap justify-end gap-2">
+        <ul class="flex flex-wrap justify-end gap-2">
           <li>
-            <HeaderLink
+            <NuxtLink
+              class="underline"
               to="https://github.com/romansp"
               no-rel
             >
               GitHub
-            </HeaderLink>
+            </NuxtLink>
           </li>
           <li>
-            <HeaderLink
+            <NuxtLink
+              class="underline"
               to="https://bsky.app/profile/paulau.dev"
               no-rel
             >
               Bluesky
-            </HeaderLink>
+            </NuxtLink>
           </li>
           <li>
-            <HeaderLink
+            <NuxtLink
+              class="underline"
               to="https://x.com/raman_paulau"
               no-rel
             >
               X
-            </HeaderLink>
+            </NuxtLink>
           </li>
           <li>
-            <HeaderLink
+            <NuxtLink
+              class="underline"
               to="/rss.xml"
               trailing-slash="remove"
               type="application/rss+xml"
@@ -95,7 +98,7 @@ defineOgImage("SimpleBlog.takumi", {
               external
             >
               RSS
-            </HeaderLink>
+            </NuxtLink>
           </li>
         </ul>
       </nav>

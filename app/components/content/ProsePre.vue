@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { useClipboard } from "@vueuse/core";
 
+defineOptions({ inheritAttrs: false });
+
 const props = defineProps<{
   code?: string;
   language?: string | null;
@@ -35,6 +37,15 @@ const { copy, copied } = useClipboard({
         </span>
       </div>
     </div>
-    <slot />
+    <pre
+      v-bind="$attrs"
+      :class="props.class"
+    ><slot /></pre>
   </div>
 </template>
+
+<style scoped>
+pre :deep(code .line) {
+  display: block;
+}
+</style>

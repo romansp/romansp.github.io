@@ -8,3 +8,13 @@
     @slot;
   }
 }
+
+@layer base {
+  a[href]:focus-visible {
+    @apply outline-2 outline-offset-4 outline-sky-600;
+
+    @variant dark {
+      @apply outline-sky-300;
+    }
+  }
+}

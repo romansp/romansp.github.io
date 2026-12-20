@@ -62,21 +62,43 @@ defineOgImage("SimpleBlog.takumi", {
         </ul>
         <ul class="flex flex-wrap justify-end gap-2">
           <li>
-            <a class="underline" href="https://github.com/romansp">GitHub</a>
-          </li>
-          <li>
-            <a class="underline" href="https://bsky.app/profile/paulau.dev">Bluesky</a>
-          </li>
-          <li>
-            <a class="underline" href="https://x.com/raman_paulau">X</a>
-          </li>
-          <li>
-            <a
+            <NuxtLink
               class="underline"
-              href="/rss.xml"
+              to="https://github.com/romansp"
+              no-rel
+            >
+              GitHub
+            </NuxtLink>
+          </li>
+          <li>
+            <NuxtLink
+              class="underline"
+              to="https://bsky.app/profile/paulau.dev"
+              no-rel
+            >
+              Bluesky
+            </NuxtLink>
+          </li>
+          <li>
+            <NuxtLink
+              class="underline"
+              to="https://x.com/raman_paulau"
+              no-rel
+            >
+              X
+            </NuxtLink>
+          </li>
+          <li>
+            <NuxtLink
+              class="underline"
+              to="/rss.xml"
+              trailing-slash="remove"
               type="application/rss+xml"
               aria-label="Subscribe via RSS"
-            >RSS</a>
+              external
+            >
+              RSS
+            </NuxtLink>
           </li>
         </ul>
       </nav>

@@ -30,7 +30,10 @@ const { data: articles } = await useAsyncData(route.path, () => queryCollection(
         v-for="article in articles"
         :key="article.id"
       >
-        <NuxtLink :to="article.path">
+        <NuxtLink
+          :to="article.path"
+          class="block"
+        >
           <h2 class="text-xl underline">
             {{ article.title }}
           </h2>

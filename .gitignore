@@ -10,6 +10,9 @@ dist
 node_modules
 .pnpm-store
 
+# Playwright
+/test-results/
+
 # Logs
 logs
 *.log

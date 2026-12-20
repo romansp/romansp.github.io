@@ -10,8 +10,7 @@ Today I would like to share really neat and efficient solution how to create deb
 
 We'll begin with a `searchTerm` to store typed in text. Let's bind it to `<input>` with the help of `v-model` directive. Of course we'll use `ref` primitive from Vue.js to keep it reactive.
 
-::CodeBlock{language="vue" filename="SearchInput.vue"}
-```vue
+```vue [SearchInput.vue]
 <script setup lang="ts">
 const searchTerm = ref("");
 </script>
@@ -20,12 +19,10 @@ const searchTerm = ref("");
   <input v-model="searchTerm" />
 </template>
 ```
-::
 
 Now let's connect `searchTerm` value to TanStack `useQuery` to perform data fetching.
 
-::CodeBlock{language="vue" filename="SearchQuery.vue"}
-```vue
+```vue [SearchQuery.vue]
 <script setup lang="ts">
 async function search(searchTerm: string) {
   // omitted. perform server call, e.g. with 'axios', and return data
@@ -48,14 +45,12 @@ const { data } = useQuery({
   </div>
 </template>
 ```
-::
 
 Our `search` function call inside `queryFn` uses `searchTerm` value which means it must be added to `queryKey` option.
 
 Key point here is to avoid reactivity loss of `searchTerm` inside `useQuery`. This is crucial to render data correctly. To achieve that pass ref-like entries into `queryKey` as-is. TanStack will automatically unwrap and setup a watcher for ref-like entries in `queryKey` array. Also `queryKey` itself can be declared as `ref` or `computed`.
 
-::CodeBlock{language="ts" filename="query-options.ts"}
-```ts
+```ts [query-options.ts]
 import { computed } from "vue";
 
 useQuery({
@@ -64,7 +59,6 @@ useQuery({
   queryKey: computed(() => ["search", searchTerm.value])
 });
 ```
-::
 
 To better understand reactivity loss issues check out [my previous blog post](/blog/common-mistakes-in-tanstack-query-and-vuejs-composition-api). There I covered some common mistakes when dealing with TanStack Query and Vue.js reactivity.
 
@@ -72,8 +66,7 @@ To better understand reactivity loss issues check out [my previous blog post](/b
 
 Let's keep moving. After running our implementation you may notice that query executes with empty query value as soon as component mounts. This is because for Query it's perfectly valid and it automatically runs `queryFn` on mount. Let's fix this by providing `enabled` flag. Also notice we use `computed` to keep reactivity and cast `searchTerm` to boolean.
 
-::CodeBlock{language="ts" filename="query-options-enabled.ts"}
-```ts
+```ts [query-options-enabled.ts]
 import { computed } from "vue";
 
 const { data } = useQuery({
@@ -81,7 +74,6 @@ const { data } = useQuery({
   enabled: computed(() => !!searchTerm.value)
 });
 ```
-::
 
 Now this is ready:
 1. `searchTerm` is bounded to `<input>` element via `v-model`.
@@ -99,8 +91,7 @@ Naive and brute-force solution would be to attempt to wrap `queryFn` or `search`
 
 In our case instead of debouncing `queryFn` we're going to debounce the value of `queryFn`. It does sound strange so let me show you can achieve this with VueUse.
 
-::CodeBlock{language="vue" filename="DebouncedSearch.vue"}
-```vue {7}
+```vue [DebouncedSearch.vue]{7}
 <script setup lang="ts">
 import { refDebounced } from "@vueuse/core";
 
@@ -117,14 +108,12 @@ const searchTermDebounced = refDebounced(searchTerm, 500);
   <input v-model="searchTerm" />
 </template>
 ```
-::
 
 Here we're using [refDebounced](https://vueuse.org/shared/refDebounced/) from VueUse to debounce execution of a ref value by 500 milliseconds. It means `searchTermDebounced.value` will sync to `searchTerm` _only after_ 500 milliseconds has passed after the last update (in our case keystroke). If user keeps typing debounce timeout will be reset.
 
 Next let's update `useQuery` to use debounced ref instead.
 
-::CodeBlock{language="ts" filename="useDebouncedSearch.ts"}
-```ts {2,5}
+```ts [useDebouncedSearch.ts]{2,5}
 const { data } = useQuery({
   queryKey: ["search", searchTermDebounced],
   queryFn: () => {
@@ -134,7 +123,6 @@ const { data } = useQuery({
   enabled: computed(() => !!searchTermDebounced.value),
 });
 ```
-::
 
 Now `queryKey` value itself is debounced and Query will detect changes only after debounce timeout has completed. It means it won't execute `queryFn` per each keystroke anymore. But when debounce timeout completes `queryFn` will use debounced `searchTermDebounced` value. Exactly what we need!
 
@@ -143,8 +131,7 @@ Now `queryKey` value itself is debounced and Query will detect changes only afte
 I found this solution to query debouncing very effective and elegant. It clearly decouples data fetching from UI concerns. It allows to freely tweak debouncing behavior while keeping actual data fetching implementation clean.
 
 Complete source code for debounced search implementation:
-::CodeBlock{language="vue" filename="DebouncedSearch.vue"}
-```vue
+```vue [DebouncedSearch.vue]
 <script setup lang="ts">
 import { useQuery } from "@tanstack/vue-query";
 import { refDebounced } from "@vueuse/core";
@@ -174,6 +161,5 @@ const { data } = useQuery({
   </div>
 </template>
 ```
-::
 
 That's it for today. Hope you find this trick useful and it finds place in your next debounced search implementation.

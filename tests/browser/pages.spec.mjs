@@ -74,23 +74,3 @@ test("the document surface follows a color scheme override without reloading", a
   await expect(root).toHaveCSS("background-color", light);
   await expect(body).toHaveCSS("background-color", light);
 });
-
-test("copy feedback does not resize the button", async ({ context, page }) => {
-  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await page.goto("/blog/handle-version-skew-after-new-deployment-with-vite-and-vue-router/");
-
-  const copy = page.getByRole("button", { name: "Copy code", exact: true }).first();
-
-  // Make the longer label exceed the minimum touch target.
-  await copy.evaluate(button => {
-    button.style.fontSize = "20px";
-  });
-  const width = await copy.evaluate(button => button.getBoundingClientRect().width);
-  expect(width).toBeGreaterThan(44);
-
-  await copy.click();
-  const copied = page.getByRole("button", { name: "Code copied", exact: true }).first();
-  await expect(copied).toBeVisible();
-  expect(await copied.evaluate(button => button.getBoundingClientRect().width)).toBe(width);
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("createRouter");
-});

@@ -92,6 +92,7 @@ defineOgImage("SimpleBlog.takumi", {
               class="underline"
               to="/rss.xml"
               trailing-slash="remove"
+              no-prefetch
               type="application/rss+xml"
               aria-label="Subscribe via RSS"
               external

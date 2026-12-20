@@ -40,6 +40,40 @@ export default defineNuxtConfig({
     trailingSlash: true,
   },
 
+  hooks: {
+    "pages:extend": pages => {
+      const pending = [...pages];
+      for (const page of pending) {
+        // Match NuxtLink's slash policy for concrete page routes, not router patterns.
+        if (page.path && !page.path.includes(":") && !page.path.endsWith("/")) {
+          page.path += "/";
+        }
+        if (page.children) {
+          pending.push(...page.children);
+        }
+      }
+    },
+  },
+
+  nitro: {
+    hooks: {
+      "prerender:done": ({ prerenderedRoutes }) => {
+        const routesByFile = new Map<string, string>();
+        for (const { route, fileName } of prerenderedRoutes) {
+          if (!fileName) {
+            continue;
+          }
+          const previous = routesByFile.get(fileName);
+          if (previous !== undefined) {
+            const routes = [previous, route].sort().join(" and ");
+            throw new Error(`Prerender output collision: ${routes} both write to ${fileName}`);
+          }
+          routesByFile.set(fileName, route);
+        }
+      },
+    },
+  },
+
   routeRules: {
     "/rss.xml": { prerender: true },
   },

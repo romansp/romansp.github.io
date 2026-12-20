@@ -47,7 +47,7 @@ defineOgImage("SimpleBlog.takumi", {
 <template>
   <div class="mx-auto min-h-screen max-w-2xl text-gray-900 antialiased sm:px-6 dark:bg-gray-900 dark:text-slate-300">
     <header class="mx-auto flex justify-center p-4">
-      <nav class="flex flex-1 justify-between gap-4">
+      <nav class="flex flex-1 justify-between gap-4 [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-4 [&_a:focus-visible]:outline-sky-600 dark:[&_a:focus-visible]:outline-sky-300">
         <ul class="flex gap-2">
           <li>
             <NuxtLink class="underline" to="/">

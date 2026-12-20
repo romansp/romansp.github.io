@@ -40,6 +40,25 @@ export default defineNuxtConfig({
     trailingSlash: true,
   },
 
+  nitro: {
+    hooks: {
+      "prerender:done": ({ prerenderedRoutes }) => {
+        const routesByFile = new Map<string, string>();
+        for (const { route, fileName } of prerenderedRoutes) {
+          if (!fileName) {
+            continue;
+          }
+          const previous = routesByFile.get(fileName);
+          if (previous !== undefined) {
+            const routes = [previous, route].sort().join(" and ");
+            throw new Error(`Prerender output collision: ${routes} both write to ${fileName}`);
+          }
+          routesByFile.set(fileName, route);
+        }
+      },
+    },
+  },
+
   routeRules: {
     "/rss.xml": { prerender: true },
   },

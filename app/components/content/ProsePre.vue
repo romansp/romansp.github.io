@@ -56,7 +56,7 @@ const { copy, copied } = useClipboard({
 
 @media (prefers-color-scheme: light) {
   .pre {
-    background-color: var(--color-neutral-50);
+    background-color: var(--color-slate-50);
     color: var(--color-slate-900);
   }
 

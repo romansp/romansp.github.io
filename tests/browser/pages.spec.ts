@@ -56,7 +56,7 @@ test("the document surface follows a color scheme override without reloading", a
 
   const root = page.locator("html");
   const body = page.locator("body");
-  const background = () => root.evaluate(element => getComputedStyle(element).backgroundColor);
+  const background = async () => root.evaluate(element => getComputedStyle(element).backgroundColor);
 
   await expect(root).toHaveCSS("color-scheme", /^(?:light only|only light)$/);
   const light = await background();

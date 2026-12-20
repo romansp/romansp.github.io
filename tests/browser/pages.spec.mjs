@@ -49,3 +49,28 @@ test("read a blog post from the built Pages artifact", async ({ baseURL, page })
   expect(errors, "Browser exceptions or failed first-party JS/CSS requests").toEqual([]);
   expect([...loadedAssets], "First-party JS and CSS were loaded").toEqual(expect.arrayContaining([...assetTypes]));
 });
+
+test("the document surface follows a color scheme override without reloading", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto("/");
+
+  const root = page.locator("html");
+  const body = page.locator("body");
+  const background = () => root.evaluate(element => getComputedStyle(element).backgroundColor);
+
+  await expect(root).toHaveCSS("color-scheme", /^(?:light only|only light)$/);
+  const light = await background();
+  expect(light).not.toBe("rgb(255, 255, 255)");
+  await expect(body).toHaveCSS("background-color", light);
+
+  await page.emulateMedia({ colorScheme: "dark" });
+  await expect(root).toHaveCSS("color-scheme", /^(?:dark only|only dark)$/);
+  const dark = await background();
+  expect(dark).not.toBe(light);
+  await expect(body).toHaveCSS("background-color", dark);
+
+  await page.emulateMedia({ colorScheme: "light" });
+  await expect(root).toHaveCSS("color-scheme", /^(?:light only|only light)$/);
+  await expect(root).toHaveCSS("background-color", light);
+  await expect(body).toHaveCSS("background-color", light);
+});

@@ -44,7 +44,7 @@ defineOgImage("SimpleBlog.takumi", {
 </script>
 
 <template>
-  <div class="mx-auto min-h-screen max-w-2xl text-gray-900 antialiased sm:px-6 dark:text-slate-300">
+  <div class="mx-auto text-gray-900 antialiased max-inline-2xl min-block-screen sm:px-6 dark:text-slate-300">
     <header class="mx-auto flex justify-center p-4">
       <nav class="flex flex-1 justify-between gap-4">
         <ul class="flex gap-2">
@@ -104,7 +104,7 @@ defineOgImage("SimpleBlog.takumi", {
       </nav>
     </header>
     <div class="mx-auto flex justify-center p-4 lg:py-10">
-      <NuxtPage class="min-w-0" />
+      <NuxtPage class="min-inline-0" />
     </div>
   </div>
 </template>

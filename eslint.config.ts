@@ -51,16 +51,7 @@ export default antfu({
 }, {
   files: ["app/**/*.{vue,js,ts,jsx,tsx}"],
   rules: {
-    // RTL mirrors the inline sides, not the block sides or physical dimensions.
-    "better-tailwindcss/enforce-logical-properties": [
-      "error",
-      {
-        ignore: [
-          "^-?(?:(?:scroll-)?[mp][tb]|top|bottom|(?:min-|max-)?[hw]|size)-",
-          "^border-[tb](?:[-!]|$)",
-        ],
-      },
-    ],
+    "better-tailwindcss/enforce-logical-properties": "error",
   },
 }, {
   files: ["app/**/*.vue"],

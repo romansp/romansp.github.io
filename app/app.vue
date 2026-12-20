@@ -60,7 +60,7 @@ defineOgImage("SimpleBlog.takumi", {
             </NuxtLink>
           </li>
         </ul>
-        <ul class="ml-auto flex flex-wrap justify-end gap-2">
+        <ul class="flex flex-wrap justify-end gap-2">
           <li>
             <a class="underline" href="https://github.com/romansp">GitHub</a>
           </li>

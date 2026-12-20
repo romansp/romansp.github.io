@@ -11,6 +11,7 @@
     "prepare": "git config core.hooksPath .githooks || true",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
+    "test:pages": "playwright test",
     "typecheck": "nuxt typecheck"
   },
   "dependencies": {
@@ -36,5 +37,8 @@
     "unstorage": "^1.17.6",
     "valibot": "^1.6.0",
     "vue-tsc": "^3.4.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1"
   }
 }

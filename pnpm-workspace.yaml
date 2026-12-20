@@ -11,6 +11,8 @@ shellEmulator: true
 overrides:
   "@nuxtjs/robots>zod": "-"
   "@nuxtjs/sitemap>zod": "-"
+  # The browser test must not opt the Takumi-only OG renderer into Chromium.
+  nuxt-og-image>playwright-core: "-"
   nuxt-og-image>zod: "-"
 
 allowBuilds:

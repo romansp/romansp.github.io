@@ -16,7 +16,7 @@ const props = withDefaults(defineProps<NuxtLinkProps>(), {
 <template>
   <NuxtLink
     v-bind="props"
-    class="underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-600 dark:focus-visible:outline-sky-300"
+    class="underline"
   >
     <slot />
   </NuxtLink>

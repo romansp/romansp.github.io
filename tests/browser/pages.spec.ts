@@ -5,11 +5,11 @@ test("read a blog post from the built Pages artifact", async ({ baseURL, page })
     throw new Error("A local Pages base URL is required");
   }
   const assetTypes = new Set(["script", "stylesheet"]);
-  const loadedAssets = new Set();
-  const errors = [];
+  const loadedAssets = new Set<string>();
+  const errors: string[] = [];
   const origin = new URL(baseURL).origin;
 
-  function isLocalAsset(url, type) {
+  function isLocalAsset(url: string, type: string) {
     return new URL(url).origin === origin && assetTypes.has(type);
   }
 

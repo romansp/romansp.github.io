@@ -36,7 +36,6 @@ useHead({
 useSeoMeta({
   ogTitle: SITE_NAME,
   ogDescription: SITE_DESCRIPTION,
-  twitterCard: "summary_large_image",
 });
 
 defineOgImage("SimpleBlog.takumi", {

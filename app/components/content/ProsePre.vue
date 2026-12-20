@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import { useTimeoutFn } from "@vueuse/core";
-import { ref } from "vue";
+import { useClipboard } from "@vueuse/core";
 
 defineOptions({ inheritAttrs: false });
 
@@ -13,24 +12,9 @@ const props = defineProps<{
   class?: string | null;
 }>();
 
-const copied = ref(false);
-const { start: resetCopied } = useTimeoutFn(() => {
-  copied.value = false;
-}, 1500, { immediate: false });
-
-async function copy() {
-  if (!props.code?.trim() || typeof navigator.clipboard?.writeText !== "function") {
-    return;
-  }
-  try {
-    await navigator.clipboard.writeText(props.code);
-    copied.value = true;
-    resetCopied();
-  }
-  catch {
-    copied.value = false;
-  }
-}
+const { copy, copied } = useClipboard({
+  source: () => props.code ?? "",
+});
 </script>
 
 <template>
@@ -44,6 +28,7 @@ async function copy() {
           type="button"
           class="inline-grid min-h-11 min-w-11 place-items-center rounded-sm text-gray-600 transition-colors hover:text-gray-950 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sky-600 disabled:cursor-not-allowed disabled:opacity-50 dark:text-white/60 dark:hover:text-white dark:focus-visible:outline-sky-300"
           :aria-label="copied ? 'Code copied' : 'Copy code'"
+          :disabled="!props.code?.trim()"
           @click="copy()"
         >
           {{ copied ? "Copied" : "Copy" }}

@@ -70,7 +70,7 @@ defineOgImage("SimpleBlog.takumi", {
           <li>
             <a class="underline" href="https://x.com/raman_paulau">X</a>
           </li>
-          <li v-if="route.path === &quot;/&quot;">
+          <li>
             <a
               class="underline"
               href="/rss.xml"

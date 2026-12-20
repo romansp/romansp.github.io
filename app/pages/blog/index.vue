@@ -1,13 +1,8 @@
 <script setup lang="ts">
 import { NuxtLink } from "#components";
-import { definePageMeta, queryCollection, useAsyncData, useHead, useRoute, useSeoMeta } from "#imports";
+import { queryCollection, useAsyncData, useHead, useRoute, useSeoMeta } from "#imports";
 import BlogTimestamp from "../../components/BlogTimestamp.vue";
 import { BLOG_DESCRIPTION, SITE_NAME } from "../../constants";
-
-// Match the links so Nuxt's prerender hint queues the same URL as the crawler.
-definePageMeta({
-  path: "/blog/",
-});
 
 useHead({
   title: "Blog",

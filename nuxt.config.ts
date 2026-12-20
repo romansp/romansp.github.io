@@ -44,6 +44,10 @@ export default defineNuxtConfig({
     "/rss.xml": { prerender: true },
   },
 
+  seo: {
+    automaticTwitterTags: false,
+  },
+
   sitemap: {
     zeroRuntime: true,
   },

@@ -1,6 +1,9 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
+/* Markdown examples should not ship their utilities in the site stylesheet. */
+@source not "../**/*.md";
+
 @custom-variant can-hover {
   @media (hover: hover) {
     @slot;

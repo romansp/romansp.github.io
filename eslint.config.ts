@@ -49,6 +49,11 @@ export default antfu({
     },
   },
 }, {
+  files: ["app/**/*.{vue,js,ts,jsx,tsx}"],
+  rules: {
+    "better-tailwindcss/enforce-logical-properties": "error",
+  },
+}, {
   files: ["app/**/*.vue"],
   rules: {
     "vue/no-undef-components": "error",

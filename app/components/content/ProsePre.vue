@@ -53,4 +53,15 @@ const { copy, copied } = useClipboard({
 .pre code :global(.line.highlight) {
   background-color: color-mix(in oklab, var(--color-sky-500) 20%, transparent);
 }
+
+@media (prefers-color-scheme: light) {
+  .pre {
+    background-color: var(--color-slate-50);
+    color: var(--color-slate-900);
+  }
+
+  .pre code :global(.line.highlight) {
+    background-color: color-mix(in oklab, var(--color-sky-400) 16%, transparent);
+  }
+}
 </style>

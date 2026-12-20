@@ -17,7 +17,6 @@ useHead({
   },
   htmlAttrs: {
     lang: "en",
-    class: "dark dark:bg-gray-900",
   },
   link: [
     { rel: "icon", type: "image/png", href: "/favicon.png" },
@@ -30,6 +29,7 @@ useHead({
   ],
   meta: [
     { name: "description", content: SITE_DESCRIPTION },
+    { name: "color-scheme", content: "light dark" },
   ],
 });
 

@@ -41,7 +41,7 @@ export default defineNuxtConfig({
   },
 
   hooks: {
-    "pages:extend": (pages) => {
+    "pages:extend": pages => {
       const pending = [...pages];
       for (const page of pending) {
         // Match NuxtLink's slash policy for concrete page routes, not router patterns.
